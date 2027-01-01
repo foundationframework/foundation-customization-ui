@@ -1,0 +1,92 @@
+{
+  "name": "@ottili/foundation-customization-ui",
+  "version": "3.0.0-alpha.1",
+  "description": "Ottili Foundation customization editor — the visible draft/preview/publish/rollback surface over @ottili/foundation-design's validateDraft, publish and rollback (workstream E)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./editor": {
+      "types": "./dist/editor.d.ts",
+      "import": "./dist/editor.js"
+    },
+    "./model": {
+      "types": "./dist/model.d.ts",
+      "import": "./dist/model.js"
+    },
+    "./transfer": {
+      "types": "./dist/transfer.d.ts",
+      "import": "./dist/transfer.js"
+    },
+    "./transfer-panel": {
+      "types": "./dist/transfer-panel.d.ts",
+      "import": "./dist/transfer-panel.js"
+    },
+    "./palette": {
+      "types": "./dist/palette.d.ts",
+      "import": "./dist/palette.js"
+    },
+    "./preview": {
+      "types": "./dist/preview.d.ts",
+      "import": "./dist/preview.js"
+    },
+    "./messages": {
+      "types": "./dist/messages.d.ts",
+      "import": "./dist/messages.js"
+    },
+    "./styles.css": "./dist/editor.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "ottili": {
+    "layer": "foundation",
+    "runtime": [
+      "B",
+      "-",
+      "S",
+      "-"
+    ],
+    "runtime_proven_by_d0_consumers": [
+      "S"
+    ],
+    "version_group": "3.0.0-alpha.1",
+    "stage": "E"
+  },
+  "scripts": {
+    "build": "node ../../tooling/workspace/build-package.mjs",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@ottili/contracts-core": "3.0.0-alpha.1",
+    "@ottili/foundation-contracts": "3.0.0-alpha.1",
+    "@ottili/foundation-core": "3.0.0-alpha.1",
+    "@ottili/foundation-design": "3.0.0-alpha.1",
+    "@ottili/foundation-ui": "3.0.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.7.2",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foundationframework/foundation-customization-ui.git"
+  }
+}

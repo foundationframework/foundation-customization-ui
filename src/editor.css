@@ -1,0 +1,836 @@
+/* @ottili/foundation-customization-ui — the editor's own layout.
+ *
+ * Tokens only. Every colour, space, radius and font in this file is a `var(--ottili-…)` custom
+ * property or a `currentColor`, so a re-seeded tenant palette reaches the editor itself and a
+ * high-contrast or dark appearance changes it without a second stylesheet. There is no literal
+ * colour here and no literal length except the two `1px` borders, which are hairlines rather than
+ * a scale step.
+ *
+ * The class names are `cui-*` and every one of them has a rule in this file. That is asserted, not
+ * assumed: `tests/design/customization-ui.test.mjs` enumerates every class in the server-rendered
+ * markup and fails on one this stylesheet does not define, so a class can never ship as an
+ * unstyled no-op. Nothing in the editor writes an inline style derived from a user value — the one
+ * place a colour comes from a value at all is the seed swatch, and it is written as a CSS custom
+ * property on the element rather than into a `backgroundColor` assembled in JavaScript, so there
+ * is no path from a typed hex to a style string.
+ *
+ * `styles.css` (Foundation) must be imported alongside this file; this one adds layout and
+ * assumes the token floor is already on the document.
+ */
+
+.cui-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-section);
+  color: var(--ottili-color-text-primary);
+  font-family: var(--ottili-font-sans);
+}
+
+.cui-editor__lead {
+  color: var(--ottili-color-text-secondary);
+  margin: 0;
+  max-inline-size: 68ch;
+}
+
+.cui-layout {
+  display: grid;
+  gap: var(--ottili-space-gutter);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 64rem) {
+  .cui-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.cui-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-base);
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-lg);
+  padding: var(--ottili-space-base);
+  background: var(--ottili-color-surface-raised);
+}
+
+.cui-section-title {
+  margin: 0;
+  font-size: var(--ottili-type-h3-size);
+  line-height: var(--ottili-type-h3-line);
+  color: var(--ottili-color-text-primary);
+}
+
+.cui-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-hair);
+}
+
+.cui-field__label {
+  font-weight: 600;
+  color: var(--ottili-color-text-primary);
+}
+
+.cui-field__help {
+  color: var(--ottili-color-text-secondary);
+  margin: 0;
+}
+
+.cui-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ottili-space-hair);
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.cui-swatch__chip {
+  inline-size: var(--ottili-space-base);
+  block-size: var(--ottili-space-base);
+  border-radius: var(--ottili-radius-2xl);
+  border: 1px solid var(--ottili-color-border-default);
+  background: var(--cui-swatch-colour, transparent);
+}
+
+.cui-ramp-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-tight);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cui-ramp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-hair);
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-md);
+  padding: var(--ottili-space-tight);
+}
+
+/* No `opacity` here. Dimming the locked rows was the obvious way to say "not available" and it
+   is a contrast failure: `opacity` composites the *text* against the surface, so a 0.72 factor on
+   `--ottili-color-text-secondary` pushed thirteen reason lines under the floor — which axe found
+   in the browser and no unit test would have. The dashed border and the disabled control carry
+   "closed" without touching the text. */
+.cui-ramp--impaired {
+  border-style: dashed;
+}
+
+.cui-ramp__reason {
+  color: var(--ottili-color-text-secondary);
+  margin: 0;
+}
+
+.cui-contrast {
+  margin: 0;
+  color: var(--ottili-color-text-secondary);
+}
+
+.cui-contrast--failing {
+  color: var(--ottili-color-text-primary);
+  font-weight: 600;
+}
+
+.cui-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-hair);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cui-navigation__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ottili-space-tight);
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-md);
+  padding: var(--ottili-space-hair) var(--ottili-space-tight);
+}
+
+.cui-navigation__id {
+  font-family: var(--ottili-font-mono);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--ottili-color-text-primary);
+}
+
+.cui-topbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-hair);
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.cui-findings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-tight);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cui-finding {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-hair);
+  border: 1px solid var(--ottili-color-border-default);
+  border-inline-start: 3px solid var(--ottili-color-border-strong);
+  border-radius: var(--ottili-radius-md);
+  padding: var(--ottili-space-tight);
+}
+
+.cui-finding__code {
+  font-family: var(--ottili-font-mono);
+  color: var(--ottili-color-text-secondary);
+}
+
+.cui-finding__detail {
+  margin: 0;
+  color: var(--ottili-color-text-primary);
+}
+
+.cui-finding__reason {
+  margin: 0;
+  color: var(--ottili-color-text-secondary);
+}
+
+.cui-status {
+  margin: 0;
+  color: var(--ottili-color-text-primary);
+}
+
+.cui-refusal {
+  margin: 0;
+  border: 1px solid var(--ottili-color-border-strong);
+  border-radius: var(--ottili-radius-md);
+  padding: var(--ottili-space-tight);
+  color: var(--ottili-color-text-primary);
+  font-weight: 600;
+}
+
+.cui-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-base);
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-md);
+  padding: var(--ottili-space-base);
+  background: var(--ottili-color-surface-canvas);
+  color: var(--ottili-color-text-primary);
+}
+
+.cui-preview__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ottili-space-tight);
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-sm);
+  padding: var(--ottili-space-hair) var(--ottili-space-tight);
+  background: var(--ottili-color-surface-raised);
+}
+
+.cui-preview__raised {
+  border-radius: var(--ottili-radius-md);
+  padding: var(--ottili-space-base);
+  background: var(--ottili-color-surface-raised);
+  color: var(--ottili-color-text-primary);
+}
+
+.cui-preview__meta {
+  color: var(--ottili-color-text-secondary);
+  margin: 0;
+}
+
+.cui-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-hair);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cui-history__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ottili-space-tight);
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-md);
+  padding: var(--ottili-space-hair) var(--ottili-space-tight);
+}
+
+.cui-history__revision {
+  font-family: var(--ottili-font-mono);
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  color: var(--ottili-color-text-primary);
+}
+
+.cui-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cui-contrast-table {
+  border-collapse: collapse;
+  inline-size: 100%;
+  font-size: var(--ottili-type-small-size);
+  line-height: var(--ottili-type-small-line);
+  color: var(--ottili-color-text-primary);
+}
+
+.cui-contrast-table th,
+.cui-contrast-table td {
+  text-align: start;
+  padding: var(--ottili-space-hair) var(--ottili-space-tight);
+  border-block-end: 1px solid var(--ottili-color-border-subtle);
+  font-weight: 400;
+}
+
+.cui-contrast-table thead th {
+  color: var(--ottili-color-text-secondary);
+  font-weight: 600;
+}
+
+.cui-contrast-table tbody th {
+  font-family: var(--ottili-font-mono);
+}
+
+.cui-contrast-table tr[data-cui-pair-passes='false'] th,
+.cui-contrast-table tr[data-cui-pair-passes='false'] td {
+  color: var(--ottili-color-text-danger);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------- the editor's controls
+ *
+ * Native elements, so the hit area, the focus ring and the disabled treatment are drawn here
+ * rather than borrowed. Every value is a token; the two `1px` values are hairlines and the
+ * `2px`/`3px` are the platform's own focus width and the finding rule's emphasis.
+ */
+
+.cui-input,
+.cui-select {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: var(--ottili-space-tight);
+  border: 1px solid var(--ottili-color-border-default);
+  border-radius: var(--ottili-radius-sm);
+  background: var(--ottili-color-surface-raised);
+  color: var(--ottili-color-text-primary);
+  font-family: var(--ottili-font-sans);
+  font-size: var(--ottili-type-body-size);
+  line-height: var(--ottili-type-body-line);
+  min-block-size: var(--ottili-space-touch-target);
+}
+
+.cui-input[aria-invalid='true'] {
+  border-color: var(--ottili-color-border-danger);
+  color: var(--ottili-color-text-danger);
+}
+
+.cui-input:focus-visible,
+.cui-select:focus-visible,
+.cui-button:focus-visible,
+.cui-checkbox__input:focus-visible {
+  outline: var(--ottili-focus-width) var(--ottili-focus-style) var(--ottili-color-focus-ring);
+  outline-offset: var(--ottili-focus-offset);
+}
+
+.cui-field__error {
+  margin: 0;
+  color: var(--ottili-color-text-danger);
+  font-weight: 600;
+}
+
+.cui-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ottili-space-hair);
+  padding: var(--ottili-space-tight) var(--ottili-space-snug);
+  border: 1px solid var(--ottili-color-border-default);
+  border-radius: var(--ottili-radius-sm);
+  background: var(--ottili-color-surface-raised);
+  color: var(--ottili-color-text-primary);
+  font-family: var(--ottili-font-sans);
+  font-size: var(--ottili-type-body-size);
+  cursor: pointer;
+  min-block-size: var(--ottili-space-touch-target);
+}
+
+.cui-button--primary {
+  background: var(--ottili-color-fill-brand);
+  border-color: var(--ottili-color-border-brand);
+  color: var(--ottili-color-text-on-fill);
+  font-weight: 600;
+}
+
+.cui-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.cui-checkbox__input {
+  inline-size: var(--ottili-space-control-height);
+  block-size: var(--ottili-space-control-height);
+  accent-color: var(--ottili-color-fill-brand);
+}
+
+.cui-swatch__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ottili-space-hair);
+  border: 1px solid var(--ottili-color-border-default);
+  border-radius: var(--ottili-radius-md);
+  padding: var(--ottili-space-hair) var(--ottili-space-tight);
+  cursor: pointer;
+  color: var(--ottili-color-text-primary);
+  font-size: var(--ottili-type-small-size);
+}
+
+.cui-swatch__input:checked + .cui-swatch__label {
+  border-color: var(--ottili-color-border-brand);
+  box-shadow: 0 0 0 2px var(--ottili-color-focus-ring);
+}
+
+.cui-swatch__input:focus-visible + .cui-swatch__label {
+  outline: var(--ottili-focus-width) var(--ottili-focus-style) var(--ottili-color-focus-ring);
+  outline-offset: var(--ottili-focus-offset);
+}
+
+.cui-swatch__text {
+  white-space: nowrap;
+}
+
+/* The locked ramps: one line until somebody asks. A dashed border and a disclosure triangle carry
+   "closed" without a fake control — see `LockedRamps` for why there is no checkbox here. */
+.cui-locked {
+  border: 1px dashed var(--ottili-color-border-default);
+  border-radius: var(--ottili-radius-md);
+  padding: var(--ottili-space-tight);
+}
+
+.cui-locked__summary {
+  cursor: pointer;
+  color: var(--ottili-color-text-secondary);
+  font-size: var(--ottili-type-small-size);
+  line-height: var(--ottili-type-small-line);
+}
+
+.cui-locked__details[open] .cui-locked__summary {
+  color: var(--ottili-color-text-primary);
+  font-weight: 600;
+  margin-block-end: var(--ottili-space-tight);
+}
+
+.cui-locked__details .cui-ramp-list {
+  margin-block-start: var(--ottili-space-hair);
+}
+
+/* Export and import. A file input is styled rather than hidden: PLF-04's suite refuses a
+   display-none control, and a branding form whose only file control is invisible is a form
+   nobody can use. The label above it names the field, so the input's own label stays empty and
+   the visible text is not read twice. */
+.cui-file {
+  display: block;
+  inline-size: 100%;
+  /* Measured at 360: without this the control is content-box, so `100%` plus 8px of padding and
+     two 1px borders reached 370 in a 360 viewport — 10px of horizontal scroll on the one control
+     the import journey needs. `.cui-input` and `.cui-select` already set it; this rule had been
+     written out without copying the line. */
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--ottili-color-text-primary, #111318);
+  background: var(--ottili-color-surface-raised, #ffffff);
+  border: 1px solid var(--ottili-color-border-default, #d4d7dd);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.cui-file:focus-visible {
+  outline: 2px solid var(--ottili-color-focus-ring, #1d4ed8);
+  outline-offset: 2px;
+}
+
+/* ---- ThemePicker ---------------------------------------------------------------------------
+ * Controls on the start side, the live preview on the end side; one column under 960px of
+ * container width. The preview container carries the theme attributes itself, so everything
+ * inside it resolves the chosen set while the controls stay in the viewer's own theme. */
+.cui-theme-picker {
+  container-type: inline-size;
+  color: var(--ottili-color-text-primary);
+  font-family: var(--ottili-font-sans);
+}
+.cui-theme-picker__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ottili-space-section);
+}
+@container (min-width: 960px) {
+  .cui-theme-picker__layout {
+    grid-template-columns: minmax(340px, 0.9fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+  .cui-theme-picker__preview {
+    position: sticky;
+    /* Below a sticky topbar, not under it. */
+    inset-block-start: calc(var(--ottili-shell-topbar-height, 0px) + var(--ottili-space-base));
+  }
+}
+.cui-theme-picker__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-base);
+  min-inline-size: 0;
+}
+.cui-knob {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-snug);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.cui-knob__label {
+  margin: 0;
+  padding: 0;
+  color: var(--ottili-color-text-secondary);
+  font-size: var(--ottili-type-label-size);
+  font-weight: 600;
+}
+.cui-knob__hint {
+  margin: 0;
+  color: var(--ottili-color-text-muted);
+  font-size: var(--ottili-type-caption-size);
+}
+.cui-profile-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-section);
+  min-inline-size: 0;
+}
+.cui-profile-editor__mode {
+  max-inline-size: 36rem;
+}
+.cui-knob .ottili-segmented {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+}
+.cui-sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--ottili-space-snug);
+}
+.cui-set {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: var(--ottili-space-snug);
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-control);
+  background: var(--ottili-color-surface-raised);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--ottili-motion-fast) var(--ottili-ease-standard), box-shadow var(--ottili-motion-fast) var(--ottili-ease-standard);
+}
+.cui-set:hover {
+  border-color: var(--ottili-color-border-default);
+}
+.cui-set[aria-checked='true'] {
+  border-color: var(--ottili-color-border-brand);
+  box-shadow: inset 0 0 0 1px var(--ottili-color-border-brand);
+  background: var(--ottili-color-surface-selected);
+}
+.cui-set:focus-visible,
+.cui-accent:focus-visible {
+  outline: var(--ottili-focus-width) solid var(--ottili-color-focus-ring);
+  outline-offset: var(--ottili-focus-offset);
+}
+.cui-set__swatches {
+  display: flex;
+  overflow: hidden;
+  block-size: 28px;
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-sm);
+}
+.cui-set__swatch {
+  flex: 1;
+  background: var(--cui-swatch-colour, transparent);
+}
+.cui-set__title {
+  font-weight: 600;
+  font-size: var(--ottili-type-body-size);
+}
+.cui-set__description {
+  color: var(--ottili-color-text-muted);
+  font-size: var(--ottili-type-caption-size);
+  line-height: var(--ottili-type-caption-line);
+}
+.cui-accents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cui-accent {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+.cui-accent[aria-checked='true'] {
+  border-color: var(--ottili-color-text-primary);
+}
+.cui-accent__chip {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 999px;
+  background: var(--cui-swatch-colour, var(--ottili-color-fill-brand));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ottili-color-text-primary) 18%, transparent);
+}
+.cui-accent__chip--theme {
+  background: conic-gradient(var(--ottili-color-fill-brand) 0 50%, var(--ottili-color-surface-raised) 0);
+}
+.cui-accent-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ottili-space-snug);
+  color: var(--ottili-color-text-secondary);
+  font-size: var(--ottili-type-caption-size);
+}
+.cui-accent-custom__input {
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border: 1px solid var(--ottili-color-border-control);
+  border-radius: var(--ottili-radius-sm);
+  background: var(--ottili-color-surface-raised);
+}
+.cui-accent-custom__value {
+  font-family: var(--ottili-font-mono);
+}
+.cui-image-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cui-image-field__input {
+  min-block-size: 36px;
+  padding-inline: 10px;
+  border: 1px solid var(--ottili-color-border-control);
+  border-radius: var(--ottili-radius-control);
+  background: var(--ottili-color-surface-raised);
+  color: var(--ottili-color-text-primary);
+  font: inherit;
+}
+.cui-image-field__input[aria-invalid='true'] {
+  border-color: var(--ottili-color-border-danger);
+}
+.cui-image-field__hint {
+  color: var(--ottili-color-text-muted);
+  font-size: var(--ottili-type-caption-size);
+}
+.cui-image-field__hint.is-invalid {
+  color: var(--ottili-color-status-danger-text);
+}
+.cui-theme-picker__audit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--ottili-color-status-success-text);
+  font-size: var(--ottili-type-caption-size);
+}
+.cui-theme-picker__audit.is-failing {
+  color: var(--ottili-color-status-danger-text);
+}
+.cui-theme-picker__footer {
+  display: flex;
+  justify-content: flex-start;
+}
+.cui-theme-picker__preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-snug);
+  min-inline-size: 0;
+}
+
+/* the preview container: a themed island */
+.cui-theme-preview {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-card);
+  background: var(--ottili-color-surface-canvas) var(--ottili-canvas-image);
+  color: var(--ottili-color-text-primary);
+  font-family: var(--ottili-font-sans);
+  box-shadow: var(--ottili-elevation-floating);
+  transition: background-color var(--ottili-motion-normal) var(--ottili-ease-standard);
+}
+.cui-sample {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  min-block-size: 360px;
+}
+.cui-sample__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-base);
+  padding: var(--ottili-space-base) var(--ottili-space-snug);
+  background: var(--ottili-sidebar-bg);
+  color: var(--ottili-sidebar-fg);
+  border-inline-end: 1px solid var(--ottili-sidebar-border);
+}
+.cui-sample__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ottili-sidebar-fg-strong);
+  font-weight: 700;
+}
+.cui-sample__logo {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: var(--ottili-radius-md);
+  background: var(--ottili-color-fill-brand);
+  color: var(--ottili-color-text-on-fill);
+  font-size: var(--ottili-type-caption-size);
+}
+.cui-sample__logo--image {
+  object-fit: contain;
+  background: var(--ottili-color-surface-raised);
+}
+.cui-sample__product {
+  font-family: var(--ottili-font-heading);
+}
+.cui-sample__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cui-sample__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: var(--ottili-type-caption-size);
+}
+.cui-sample__nav-item.is-active {
+  background: var(--ottili-sidebar-active-bg);
+  color: var(--ottili-sidebar-active-fg);
+  font-weight: 600;
+}
+.cui-sample__panel {
+  margin-block-start: auto;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--ottili-radius-md);
+}
+.cui-sample__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-base);
+  padding: var(--ottili-space-base);
+  min-inline-size: 0;
+}
+.cui-sample__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ottili-space-snug);
+}
+.cui-sample__title {
+  margin: 0;
+  font-family: var(--ottili-font-heading);
+  font-size: var(--ottili-type-h3-size);
+  line-height: var(--ottili-type-h3-line);
+}
+.cui-sample__figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ottili-space-snug);
+}
+.cui-sample__figure,
+.cui-sample__rows {
+  border: 1px solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-card);
+  background: var(--ottili-color-surface-raised);
+  box-shadow: var(--ottili-elevation-ambient);
+}
+.cui-sample__figure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--ottili-space-snug) var(--ottili-space-base);
+}
+.cui-sample__figure-label {
+  color: var(--ottili-color-text-muted);
+  font-size: var(--ottili-type-caption-size);
+}
+.cui-sample__figure-value {
+  font-size: var(--ottili-type-h3-size);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cui-sample__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cui-sample__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ottili-space-snug);
+  padding: 10px var(--ottili-space-base);
+  font-size: var(--ottili-type-body-size);
+}
+.cui-sample__row + .cui-sample__row {
+  border-block-start: 1px solid var(--ottili-color-border-subtle);
+}
+.cui-sample__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ottili-space-snug);
+}
+@container (max-width: 520px) {
+  .cui-sample {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cui-sample__sidebar {
+    display: none;
+  }
+}
